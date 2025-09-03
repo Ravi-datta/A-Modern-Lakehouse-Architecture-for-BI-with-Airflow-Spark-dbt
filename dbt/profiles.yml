@@ -1,0 +1,26 @@
+sales_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      user: sales
+      password: sales123
+      port: 5432
+      dbname: sales_warehouse
+      schema: gold
+      threads: 4
+      keepalives_idle: 0
+      search_path: gold, silver, bronze, raw, public
+      
+    prod:
+      type: postgres
+      host: {{ env_var('DB_HOST') }}
+      user: {{ env_var('DB_USER') }}
+      password: {{ env_var('DB_PASSWORD') }}
+      port: {{ env_var('DB_PORT', 5432) }}
+      dbname: {{ env_var('DB_NAME') }}
+      schema: gold
+      threads: 8
+      keepalives_idle: 0
+      search_path: gold, silver, bronze, raw, public
